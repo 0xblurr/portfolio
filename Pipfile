@@ -8,6 +8,8 @@ django = "*"
 django-ckeditor = "*"
 djangorestframework = "*"
 awsebcli = "*"
+psycopg = "*"
+gunicorn = "*"
 
 [dev-packages]
 
