@@ -4,6 +4,7 @@ import Blog from './components/Blog';
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
 import About from './components/About';
+import BlogPage from './components/BlogPage';
 
 function App(props) {
   return (
@@ -11,6 +12,7 @@ function App(props) {
       {props.view === "home" && <Landing />}
       {props.view === "blog" && <Blog />}
       {props.view === "about" && <About />}
+      {props.view === "blogpage" && <BlogPage />}
 
       {props.view !== "home" && <NavBar />}
       {props.view === "home" && <Footer />}

@@ -25,6 +25,11 @@ const router = createBrowserRouter([
     element:  <App view={"about"} />,
     // errorElement: <NotFound />
   },
+  {
+    path: "/blog/:uuid",
+    element: <App view={"blogpage"} />,
+    // errorElement: <NotFound />
+  },
 ])
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

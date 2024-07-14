@@ -43,7 +43,7 @@ const Blog = () => {
 
     const fetchPosts = async (page = 1) => {
         try {
-            const response = await fetch(`/blog/posts/?page=${page}`);
+            const response = await fetch(`/blog/api/posts/?page=${page}`);
             const data = await response.json();
             setPosts(data.results);
             setTotalPages(Math.ceil(data.count / 5));
@@ -68,7 +68,7 @@ const Blog = () => {
             <Container fluid="xxl" className="fade-in">
                 <Container style={{ height: "10vh" }} />
                 <Row>
-                    <Col id="blog-header">
+                    <Col>
                         <h1 className="p-3 pb-5">Blog</h1>
                     </Col>
                 </Row>

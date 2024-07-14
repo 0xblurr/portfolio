@@ -7,7 +7,7 @@ const About = () => {
             <Stack id="about" className="fade-in">
                 <Container fluid="xxl" style={{ maxWidth: "800px"}}>
                     <h1>About</h1>
-                    <p style={{ color: "white", fontSize: "1.1em"}}>
+                    <p>
                         hey I'm Zac
                         <br />
                         <br />

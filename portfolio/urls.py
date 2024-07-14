@@ -15,7 +15,9 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, include, re_path
+from django.conf.urls.static import static
+from django.conf import settings
 from rest_framework.routers import DefaultRouter
 from myapp import views
 
@@ -25,8 +27,10 @@ router.register(r'posts', views.BlogPageViewSet)
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.index, name='index'),
-    path('blog/', views.index, name='blog'),
     path('about/', views.index, name='about'),
-    path('blog/', include(router.urls)),
-]
+    path('blog/post/', views.index, name='blogpost'),
+    path('blog/api/', include(router.urls)),
+
+    re_path(r'^.*/$', views.index),
+] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 

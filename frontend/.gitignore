@@ -49,5 +49,5 @@ frontend/build/
 *.log
 *.tmp
 
-settings.py
+.env
 
