@@ -10,6 +10,10 @@ djangorestframework = "*"
 awsebcli = "*"
 psycopg = "*"
 gunicorn = "*"
+dj-database-url = "*"
+psycopg2-binary = "*"
+whitenoise = "*"
+uvicorn = "*"
 
 [dev-packages]
 
