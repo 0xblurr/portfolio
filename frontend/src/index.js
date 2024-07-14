@@ -15,9 +15,23 @@ const router = createBrowserRouter([
     element:  <App view={"home"} />,
     // errorElement: <NotFound />
   },
+  {
+    path: "/blog",
+    element:  <App view={"blog"} />,
+    // errorElement: <NotFound />
+  },
+  {
+    path: "/about",
+    element:  <App view={"about"} />,
+    // errorElement: <NotFound />
+  },
 ])
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
+const html = document.getElementsByTagName('html')
+html[0].className = "scrollbar"
+html[0].style = "background-color: #1B1B1D"
+
 root.render(
   <React.StrictMode>
     <RouterProvider router={router} />

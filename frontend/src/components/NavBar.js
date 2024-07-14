@@ -1,26 +1,29 @@
 import React from 'react';
-import { Container } from 'react-bootstrap';
-import { Nav, Navbar, Image } from 'react-bootstrap';
-import avi from '../ai_portrait.JPG';
+import Container from 'react-bootstrap/Container';
+import Nav from 'react-bootstrap/Nav';
+import Navbar from 'react-bootstrap/Navbar';
 
-const NavBar = () => {
-
-
-    return (
-        <Navbar style={{ backgroundColor: "#141619"}}>
-            <Container>
-                <Navbar.Brand>
-                    <Image src={avi} width={50} rounded />
-                    <p className="mx-3 portfolio-text" style={{ display: "inline"}}>zheidemann.dev</p>
-                </Navbar.Brand>
-                <Nav className="me-auto">
-                    {/* <Nav.Link href="#home">Home</Nav.Link>
-                    <Nav.Link href="#features">Features</Nav.Link>
-                    <Nav.Link href="#pricing">Pricing</Nav.Link> */}
-                </Nav>
-            </Container>
-        </Navbar>
-    );
+function NavBar() {
+  return (
+    <>
+      <Navbar 
+      data-bs-theme="dark" 
+      style={{ 
+        backgroundColor: "#141619", 
+        borderTop: "solid", 
+        borderColor: "rgba(255, 255, 255, 0.5)",
+        borderWidth: "1px",
+        }}>
+        <Container>
+          <Navbar.Brand id="nav-brand" className="me-3" href="/">/zheidemann.dev</Navbar.Brand>
+          <Nav className="me-auto">
+            <Nav.Link id="nav-link" className="mx-1" href="/blog">Blog</Nav.Link>
+            <Nav.Link id="nav-link" className="mx-1" href="/about">About</Nav.Link>
+          </Nav>
+        </Container>
+      </Navbar>
+    </>
+  );
 }
 
 export default NavBar;

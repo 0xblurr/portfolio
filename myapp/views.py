@@ -1,0 +1,12 @@
+from .models import BlogPage
+from .serializers import BlogPageSerializer
+from rest_framework import viewsets
+from django.shortcuts import render 
+
+# Create your views here.
+def index(request):
+    return render(request, 'index.html')
+
+class BlogPageViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = BlogPage.objects.all()
+    serializer_class = BlogPageSerializer

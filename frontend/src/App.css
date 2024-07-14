@@ -1,5 +1,11 @@
 .App {
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.App > div {
+  flex: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -19,15 +25,7 @@
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+html {
+  line-height: 1.6;
+  letter-spacing: .06em;
 }
