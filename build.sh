@@ -6,6 +6,7 @@ set -o errexit
 pip install -r requirements.txt
 
 # Convert static asset files
+mkdir -p /opt/render/project/src/frontend/build/static
 python manage.py collectstatic --no-input
 
 # Apply any outstanding database migrations
