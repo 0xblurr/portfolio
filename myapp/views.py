@@ -10,3 +10,4 @@ def index(request):
 class BlogPageViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = BlogPage.objects.all()
     serializer_class = BlogPageSerializer
+
