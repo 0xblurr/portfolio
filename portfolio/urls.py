@@ -19,6 +19,7 @@ from django.urls import path, include, re_path
 from django.conf.urls.static import static
 from django.conf import settings
 from rest_framework.routers import DefaultRouter
+from django.views.generic import TemplateView
 from myapp import views
 
 router = DefaultRouter()
@@ -31,6 +32,6 @@ urlpatterns = [
     path('blog/post/', views.index, name='blogpost'),
     path('blog/api/', include(router.urls)),
 
-    re_path(r'^.*/$', views.index),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
+urlpatterns += [re_path(r'^.*$', TemplateView.as_view(template_name="index.html"))]
