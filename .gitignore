@@ -50,4 +50,5 @@ frontend/build/
 *.tmp
 
 .env
+insert.py
 
