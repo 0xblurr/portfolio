@@ -88,8 +88,16 @@ WSGI_APPLICATION = 'portfolio.wsgi.application'
 
 if not DEBUG:
     DATABASES = {
-    'default': dj_database_url.config(default=os.getenv('DATABASE_URL'), conn_max_age=600)
-    }  
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.getenv('DB_NAME'),         # Environment variable for database name
+            'USER': os.getenv('DB_USER'),         # Environment variable for database user
+            'PASSWORD': os.getenv('DB_PASSWORD'), # Environment variable for database password
+            'HOST': os.getenv('DB_HOST'),         # Environment variable for database host
+            'PORT': os.getenv('DB_PORT'),         # Environment variable for database port
+        }
+    }
+
 else:
     DATABASES = {
         'default': {
