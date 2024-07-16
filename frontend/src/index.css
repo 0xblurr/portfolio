@@ -17,6 +17,11 @@ code {
   --bs-heading-color: white;
 }
 
+body {
+  min-height: 100vh; /* Fallback */
+  min-height: calc(var(--vh, 1vh) * 100);
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: "Unica One", sans-serif;
   color: white !important;
