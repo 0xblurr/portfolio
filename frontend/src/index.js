@@ -26,7 +26,7 @@ const router = createBrowserRouter([
     // errorElement: <NotFound />
   },
   {
-    path: "/blog/:uuid",
+    path: "/blog/view/:uuid",
     element: <App view={"blogpage"} />,
     // errorElement: <NotFound />
   },
