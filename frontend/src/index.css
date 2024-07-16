@@ -5,6 +5,9 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh; /* Fallback */
+  min-height: calc(var(--vh, 1vh) * 100);
+  background-color: #141619;
 }
 
 code {
@@ -12,14 +15,8 @@ code {
     monospace;
 }
 
-:root {
+:root, html {
   background-color: #141619;
-  --bs-heading-color: white;
-}
-
-body {
-  min-height: 100vh; /* Fallback */
-  min-height: calc(var(--vh, 1vh) * 100);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -207,4 +204,8 @@ a,
 /* scrollbar when scrollbar is hovered */
 .scrollbar::-webkit-scrollbar-thumb:hover {
     background-color:#a0a0a5;
+}
+
+.navbar-light .navbar-toggler {
+  border-color: white;
 }
