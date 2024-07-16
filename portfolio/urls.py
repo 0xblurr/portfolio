@@ -29,6 +29,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.index, name='index'),
     path('about/', views.index, name='about'),
+    path('blog/', views.index, name='blog'),
     path('blog/post/', views.index, name='blogpost'),
     path('blog/api/', include(router.urls)),
 
