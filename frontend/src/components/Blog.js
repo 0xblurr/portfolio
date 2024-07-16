@@ -76,7 +76,7 @@ const Blog = () => {
                     <Stack>
                         {posts.map(post => (
                             <Post
-                                onClick={() => window.open('/blog/' + post.uuid, '_self')}
+                                onClick={() => window.open('/blog/view/#' + post.uuid, '_self')}
                                 title={post.title}
                                 date={post.created_at}
                             />

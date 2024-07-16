@@ -30,7 +30,7 @@ urlpatterns = [
     path('', views.index, name='index'),
     path('about/', views.index, name='about'),
     path('blog/', views.index, name='blog'),
-    path('blog/view/<uuid:uuid>', views.index, name='blogpost'),
+    path('blog/view/', views.index, name='blogpost'),
     path('blog/api/', include(router.urls)),
 
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
