@@ -96,7 +96,6 @@ if not DEBUG:
                 conn_max_age=600    
                 )
             }
-
 else:
     DATABASES = {
         'default': {

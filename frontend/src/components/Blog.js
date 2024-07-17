@@ -40,11 +40,13 @@ const Blog = () => {
     const [totalPages, setTotalPages] = useState(1);
     const [nextPage, setNextPage] = useState(null);
     const [prevPage, setPrevPage] = useState(null);
+    const [loading, setLoading] = useState(true);
 
     const fetchPosts = async (page = 1) => {
         try {
             const response = await fetch(`/blog/api/posts/?page=${page}`);
             const data = await response.json();
+            setLoading(false);
             setPosts(data.results);
             setTotalPages(Math.ceil(data.count / 5));
             setNextPage(data.next);
@@ -73,14 +75,15 @@ const Blog = () => {
                     </Col>
                 </Row>
                 <Row>
-                    <Stack>
-                        {posts.map(post => (
+                    <Stack style={{ justifyContent: "center"}}>
+                        { !loading && posts.map(post => (
                             <Post
                                 onClick={() => window.open('/blog/view/#' + post.uuid, '_self')}
                                 title={post.title}
                                 date={post.created_at}
                             />
-                        ))}
+                        )) }
+                        { loading && <div className="loader fade-in my-5" style={{float: "right"}} /> }
                     </Stack>
                     <div className="d-flex justify-content-center">
                         <Pages

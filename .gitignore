@@ -51,4 +51,4 @@ frontend/build/
 
 .env
 insert.py
-
+posts/

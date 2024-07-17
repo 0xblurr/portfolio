@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Stack, Container } from "react-bootstrap";
+import { marked } from "marked";
+import DOMPurify from "dompurify";
 
 const CalendarIcon = () => {
     return (
@@ -14,12 +16,14 @@ const BlogPage = () => {
     const [title, setTitle] = useState("");
     const [createdDate, setCreatedDate] = useState("");
     const [updatedDate, setUpdatedDate] = useState("");
+    const [loading, setLoading] = useState(true);
 
     const fetchContent = async () => {
         const uuid = window.location.hash.substring(1); // Get the UUID from the URL
         try {
             const response = await fetch("/blog/api/posts/" + uuid);
             const data = await response.json();
+            setLoading(false);
             setContent(data.content);
             setTitle(data.title);
             setCreatedDate(data.created_at);
@@ -33,11 +37,14 @@ const BlogPage = () => {
         fetchContent();
     }, []);
 
+    const sanitizedContent = DOMPurify.sanitize(marked(content));
+    
+
     return (
         <>
-            <Stack className="fade-in" id="blog-page">
+            <Stack className="fade-in justify-content-center" id="blog-page">
                 <Container fluid="xxl" style={{ maxWidth: "800px" }}>
-                    <div className="icon">
+                    <div>
                         <h1 className="p-1 pb-0 mt-5">{title}</h1>
                         <p
                             className="mb-5 pb-5"
@@ -49,10 +56,11 @@ const BlogPage = () => {
                             {new Date(createdDate).toLocaleDateString()}
                         </p>
                     </div>
-                    <div dangerouslySetInnerHTML={{ __html: content }} />
+                    { !loading && <div dangerouslySetInnerHTML={{ __html: sanitizedContent }} />}
+                    { loading && <div className="loader fade-in my-5" />}
                 </Container>
                 <Container fluid="xxl" style={{ maxWidth: "800px" }}>
-                    <Stack className="icon my-2">
+                    <Stack className="my-2">
                         <hr />
                         <h5 className="post-date">
                             <CalendarIcon />

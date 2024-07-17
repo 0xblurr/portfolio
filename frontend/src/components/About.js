@@ -8,13 +8,23 @@ const About = () => {
                 <Container fluid="xxl" style={{ maxWidth: "800px"}}>
                     <h1>About</h1>
                     <p>
-                        hey I'm Zac
+                        Hey I'm Zac!
                         <br />
                         <br />
-                        welcome to my corner of the internet! im a software engineer with a passion for building things.
+                        Welcome to my corner of the internet! I'm a software engineer with a passion for building things.
                         <br />
                         <br />
-                        im not totally sure what I'll be on next, but I will be sure to share my journey here.
+                        I'm currently working at Yelp as a Full Stack Software Engineer. I graduated from Chandler-Gilbert Community College 
+                        with an Associate of Science in Computer Science and am currently pursuing a Bachelor of Science in Computer Science
+                        at Arizona State University.
+                        <br />
+                        <br />
+                        I'm always looking to learn new things and improve my skills. I'm currently learning about web development and
+                        am working on a few projects to help me learn more about it. You'll see some of those projects on this site.
+                        <br />
+                        <br />
+                        If you'd like to get in touch then send me a message on LinkedIn. I'd love to hear from you!
+
                     </p>
                 </Container>
             </Stack>
