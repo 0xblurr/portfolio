@@ -35,6 +35,11 @@ function Projects() {
                             title="Industrial Automation & Distributed Control Systems - Industrialist (Roblox) Simulation"
                             date={new Date().toISOString()}
                         />
+                        <Post
+                            onClick={() => window.open('/blog/view/#201bf3b0-3f5c-4742-8afc-e75f9d97c3d1', '_self')}
+                            title="Industrial Automation & Distributed Control Systems - Industrialist (Roblox) Simulation"
+                            date={new Date().toISOString()}
+                        />
                     </Container>
                 </Stack>
                 <div className="d-flex justify-content-center">
