@@ -9,33 +9,13 @@ function Projects() {
     const [totalPages, setTotalPages] = useState(1);
     const [nextPage, setNextPage] = useState(null);
     const [prevPage, setPrevPage] = useState(null);
-    const [article002Date, setArticle002Date] = useState(null);
 
     useEffect(() => {
         setTotalPages(1)
         setNextPage(null);
         setPrevPage(null);
+        setCurrentPage(1);
     }, []);
-
-    useEffect(() => {
-        const controller = new AbortController();
-        const fetchDate = async () => {
-            try {
-                const response = await fetch(`/blog/api/posts/${article002Id}/`, { signal: controller.signal });
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const data = await response.json();
-                setArticle002Date(data.created_at);
-            } catch (error) {
-                if (error.name !== "AbortError") console.error("Error fetching project date:", error);
-            }
-        };
-        fetchDate();
-        return () => controller.abort();
-    }, []);
-
-    const handlePageChange = (page) => {
-        setCurrentPage(page);
-    };
 
     return (
         <Container fluid="xxl" className="fade-in">
@@ -51,12 +31,6 @@ function Projects() {
                         <Post
                             onClick={() => window.open('/blog/view/#c2e5c04b-dd11-46df-947a-00ba32ccaecd', '_self')}
                             title="Industrial Automation & Distributed Control Systems - Industrialist (Roblox) Simulation"
-                            date={new Date().toISOString()}
-                        />
-                        <Post
-                            onClick={() => window.open('/blog/view/#' + article002Id, '_self')}
-                            title="Industrial Automation & Distributed Control Systems - Industrialist (Roblox) Simulation"
-                            date={article002Date}
                         />
                     </Container>
                 </Stack>
@@ -66,7 +40,6 @@ function Projects() {
                         totalPages={totalPages}
                         nextPage={nextPage}
                         prevPage={prevPage}
-                        onPageChange={handlePageChange}
                     />
                 </div>
             </Row>
