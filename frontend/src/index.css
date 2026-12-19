@@ -89,10 +89,6 @@ code {
   background-color: #1d2228;
 }
 
-.about-button {
-  max-width: min(300px, 10vw);
-}
-
 #landing a:hover,
 .icon:hover,
 #nav-link:hover {
