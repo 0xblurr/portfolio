@@ -9,9 +9,9 @@ const About = () => {
     }, []);
 
     return (
-        <Row md={12} className="p-5 ps-3" style={{ marginTop: "5vw" }}>
+        <Row md={12} className="p-4 ps-2">
 
-            <Col md={6} sm={12}>
+            <Col sm={12}>
                 <Stack id="about" className="fade-in ps-3">
                     <Container fluid="xxl" className="content-container">
                         <h1>About</h1>
@@ -32,17 +32,14 @@ const About = () => {
                         </p>
                     </Container>
                 </Stack>
-            </Col>
-
-            <Col md={6} sm={12}>
-                <Stack id="resume" className="fade-in blog-content ps-3">
-                    <Container fluid="xxl" className="content-container text-center">
+                <Stack id="resume" className="fade-in blog-content ps-3 mt-4">
+                    <Container fluid="xxl" className="fade-in content-container text-center">
                         <h2 className="mb-1 mt-1">Resume</h2>
                         <Button
                             variant="light"
                             href="https://images.zheidemann.dev/001/Zachary%20Heidemann%20-%20Full-Stack%20Software%20Engineer%20Resume%20(Public).pdf"
                             download="Zachary Heidemann - Resume - Software Engineer - redacted.pdf"
-                            className="mb-5 d-block mx-auto"
+                            className="mb-3 mx-auto"
                         >
                             Download
                         </Button>

@@ -12,11 +12,8 @@ function Projects() {
         setTotalPages(1)
         setNextPage(null);
         setPrevPage(null);
+        setCurrentPage(1);
     }, []);
-
-    const handlePageChange = (page) => {
-        setCurrentPage(page);
-    };
 
     return (
         <Container fluid="xxl" className="fade-in">
@@ -32,7 +29,6 @@ function Projects() {
                         <Post
                             onClick={() => window.open('/blog/view/#c2e5c04b-dd11-46df-947a-00ba32ccaecd', '_self')}
                             title="Industrial Automation & Distributed Control Systems - Industrialist (Roblox) Simulation"
-                            date={new Date().toISOString()}
                         />
                     </Container>
                 </Stack>
@@ -42,7 +38,6 @@ function Projects() {
                         totalPages={totalPages}
                         nextPage={nextPage}
                         prevPage={prevPage}
-                        onPageChange={handlePageChange}
                     />
                 </div>
             </Row>

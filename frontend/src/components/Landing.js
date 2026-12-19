@@ -22,8 +22,9 @@ const Landing = () => {
                     </Stack>
                 </div>
                 <div className="mt-3">
-                    <Stack direction="vertical" gap={1}>
-                        <a className="m-1" href="/blog">Blog</a>
+                    <Stack direction="vertical" gap={1} className="fade-in">
+                        <a className="m-1" href="/blog">Blog</a>                      
+                        <a className="m-1" href="/projects">Projects</a>
                         <a className="m-1" href="/about">About</a>
                     </Stack>
                 </div>
