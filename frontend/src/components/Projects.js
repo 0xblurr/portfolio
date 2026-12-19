@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Container, Stack, Row, Col } from "react-bootstrap";
 import Pages, { Post} from "./Pagination";
 
@@ -8,6 +8,12 @@ function Projects() {
     const [totalPages, setTotalPages] = useState(1);
     const [nextPage, setNextPage] = useState(null);
     const [prevPage, setPrevPage] = useState(null);
+
+    useEffect(() => {
+        setTotalPages(1)
+        setNextPage(null);
+        setPrevPage(null);
+    }, []);
 
     const handlePageChange = (page) => {
         setCurrentPage(page);
@@ -25,7 +31,7 @@ function Projects() {
                 <Stack style={{ justifyContent: "center" }}>
                     <Container>
                         <Post
-                            onClick={() => window.open('/blog/view/#' + "c2e5c04b-dd11-46df-947a-00ba32ccaecd", '_self')}
+                            onClick={() => window.open('/blog/view/#c2e5c04b-dd11-46df-947a-00ba32ccaecd', '_self')}
                             title="Industrial Automation & Distributed Control Systems - Industrialist (Roblox) Simulation"
                             date={new Date().toISOString()}
                         />
