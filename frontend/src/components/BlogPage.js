@@ -46,7 +46,7 @@ const BlogPage = () => {
         <>
             <Stack className="justify-content-center" id="blog-page">
                 <Container fluid="xxl" className="content-container">
-                    { !loading && <div className="fade-in">
+                    { !loading && <div className="fade-in blog-content">
                         <h1 className="p-1 pb-0 mt-5">{title}</h1>
                         <p
                             className="mb-5 pb-5"

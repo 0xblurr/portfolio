@@ -57,6 +57,14 @@ code {
   color: var(--text-color);
 }
 
+.blog-content img {
+  max-width: 700px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
 #landing a:hover,
 .icon:hover,
 #nav-link:hover {
