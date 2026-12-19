@@ -58,11 +58,15 @@ code {
 }
 
 .blog-content img {
-  max-width: 700px;
+  max-width: min(700px, 100vw);
   width: 100%;
   height: auto;
   display: block;
   margin: 0 auto;
+}
+
+.about-button {
+  max-width: min(300px, 10vw);
 }
 
 #landing a:hover,

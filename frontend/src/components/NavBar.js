@@ -25,9 +25,9 @@ function NavBar() {
                     <Navbar.Toggle style={{ border: "none", color: "white"}} />
                     <Navbar.Collapse className="justify-content-end">
                         <Nav className="me-auto">
-                            <Nav.Link id="nav-link" className="mx-1" href="/blog">Blog</Nav.Link>
-                            <Nav.Link id="nav-link" className="mx-1" href="/about">About</Nav.Link>
+                            <Nav.Link id="nav-link" className="mx-1" href="/blog">Blog</Nav.Link>  
                             <Nav.Link id="nav-link" className="mx-1" href="/projects">Projects</Nav.Link>
+                            <Nav.Link id="nav-link" className="mx-1" href="/about">About</Nav.Link>
                         </Nav>
                         <Stack direction="horizontal" gap={3}>
                             <LinkedInIcon width="32" height="32" fill="white" />
