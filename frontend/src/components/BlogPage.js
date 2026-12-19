@@ -20,7 +20,7 @@ const BlogPage = () => {
     const [loading, setLoading] = useState(true);
 
     const fetchContent = async () => {
-        const uuid = window.location.hash.substring(1); // Get the UUID from the URL
+        const uuid = window.location.pathname.replace("/blog/view/", ""); // Get the UUID from the URL
         try {
             const response = await fetch("/blog/api/posts/" + uuid);
             const data = await response.json();
