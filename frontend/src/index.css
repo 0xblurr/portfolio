@@ -65,6 +65,30 @@ code {
   margin: 0 auto;
 }
 
+.blog-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  color: var(--text-color);
+}
+
+.blog-content th,
+.blog-content td {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #49515b;
+  text-align: left;
+}
+
+.blog-content th {
+  background-color: #292f37;
+}
+
+.blog-content tbody tr:nth-child(even) {
+  background-color: #1d2228;
+}
+
 .about-button {
   max-width: min(300px, 10vw);
 }
