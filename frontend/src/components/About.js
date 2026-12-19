@@ -42,7 +42,7 @@ const About = () => {
                             variant="light"
                             id="about-button"
                             href="https://images.zheidemann.dev/001/Zachary%20Heidemann%20-%20Full-Stack%20Software%20Engineer%20Resume%20(Public).pdf"
-                            download="Zachary Heidemann - Resume - Software Engineer - redacted.png"
+                            download="Zachary Heidemann - Resume - Software Engineer - redacted.pdf"
                             className="mb-5 d-block mx-auto"
                         >
                             Download
