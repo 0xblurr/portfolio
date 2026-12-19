@@ -2,8 +2,6 @@ import React, { useState, useEffect } from "react";
 import { Container, Stack, Row, Col } from "react-bootstrap";
 import Pages, { Post} from "./Pagination";
 
-const article002Id = "201bf3b0-3f5c-4742-8afc-e75f9d97c3d1";
-
 function Projects() {
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
