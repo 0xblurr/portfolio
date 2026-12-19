@@ -1,0 +1,94 @@
+.chat-container {
+    display: flex;
+    flex-direction: column; /* Stack messages vertically */
+  }
+  
+  .chat-message {
+    background-color: #1e1e1e; /* Darker background */
+    border-radius: 20px;
+    padding: 10px 15px;
+    margin: 12px 0;
+    display: inline-block; /* Adjust width to text length */
+    color: #e0e0e0; /* Softer white */
+    max-width: 80%; /* Prevent bubbles from being too wide */
+    min-width: 70px; /* Minimum width to prevent smushing */
+    word-wrap: break-word; /* Wrap long words */
+    position: relative; /* For positioning the timestamp */
+  }
+  
+  .chat-message p {
+    margin: 0;
+  }
+  
+  .chat-message .timestamp {
+    font-size: 0.6rem;
+    color: #ffffff; /* Lighter color for timestamp */
+    position: absolute;
+    bottom: -20px; /* Position below the message */
+    opacity: 0; /* Start hidden */
+    transition: opacity 0.3s ease-in-out; /* Fade-in animation */
+    pointer-events: none; /* Prevent interfering with hover */
+  }
+  
+  .chat-message.you .timestamp {
+    right: 10px; /* Align to the right for "you" */
+  }
+  
+  .chat-message.stranger .timestamp {
+    left: 10px; /* Align to the left for "stranger" */
+  }
+  
+  .chat-message:hover .timestamp {
+    opacity: 1; /* Fade in */
+  }
+  
+  .chat-message.you {
+    background-color: #4C566A; /* Slightly lighter for "you" */
+    align-self: flex-end;
+    text-align: left;
+  }
+  
+  .chat-message.stranger {
+    background-color: #3B4252; /* Slightly lighter for "stranger" */
+    align-self: flex-start;
+    text-align: left;
+  }
+
+  .scrollbar {
+    overflow: overlay
+  }
+  
+  /* total width */
+  .scrollbar::-webkit-scrollbar {
+    background-color: rgba(0,0,0,0);
+    width: 8px;
+    height: 16px;
+    z-index: 999999;
+  }
+  
+  /* background of the scrollbar except button or resizer */
+  .scrollbar::-webkit-scrollbar-track {
+    background-color: rgba(0,0,0,0);
+  }
+  
+  /* scrollbar itself */
+  .scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,0);
+    border-radius:16px;
+  }
+  
+  /* set button(top and bottom of the scrollbar) */
+  .scrollbar::-webkit-scrollbar-button {
+    display:none;
+  }
+  
+  
+  /* scrollbar when element is hovered */
+  .scrollbar:hover::-webkit-scrollbar-thumb {
+    background-color: #4C566A;
+  }
+  
+  /* scrollbar when scrollbar is hovered */
+  .scrollbar::-webkit-scrollbar-thumb:hover {
+      background-color:#4C566A;
+  }
