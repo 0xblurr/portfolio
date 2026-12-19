@@ -1,6 +1,7 @@
 import psycopg
 import dotenv
 import sqlite3
+import uuid
 from pathlib import Path
 from django.core.management.base import BaseCommand
 
@@ -67,7 +68,7 @@ class Command(BaseCommand):
                 if conn:
                     conn.close()
                         
-        elif options.get("add_new") and title_provided and file_provided:
+        elif options.get("add_new") and title_provided and file_provided and not options.get("seed_dev"):
             markdown_file = Path(file_provided).read_text(encoding="utf-8")
             try:
                 conn = psycopg.connect(
@@ -97,11 +98,10 @@ class Command(BaseCommand):
                     with sqlite3.connect("db.sqlite3") as conn:
                         cursor = conn.cursor()
                         cursor.execute(
-                            "INSERT INTO myapp_blogpage (uuid, title, content, created_at, updated_at) VALUES (gen_random_uuid(), ?, ?, NOW(), NOW())",
-                            (title_provided, Path(file_provided).read_text(encoding="utf-8"))
+                            "INSERT INTO myapp_blogpage (uuid, title, content, created_at, updated_at) VALUES (?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)",
+                            (uuid.uuid4().hex, title_provided, Path(file_provided).read_text(encoding="utf-8"))
                         )
                         conn.commit()
-                        self.stdout.write("Success", self.style.SUCCESS)
                 except Exception as e:
                     self.stderr.write(f"Error inserting new blog post into dev database: {e}")
                     return
@@ -123,7 +123,15 @@ class Command(BaseCommand):
             try:
                 with sqlite3.connect("db.sqlite3") as conn:
                     cursor = conn.cursor()
-                    sql = "INSERT INTO myapp_blogpage (uuid, title, content, created_at, updated_at) VALUES (?, ?, ?, ?, ?)"
+                    sql = """
+                        INSERT INTO myapp_blogpage (uuid, title, content, created_at, updated_at)
+                        VALUES (?, ?, ?, ?, ?)
+                        ON CONFLICT(uuid) DO UPDATE SET
+                            title = excluded.title,
+                            content = excluded.content,
+                            created_at = excluded.created_at,
+                            updated_at = excluded.updated_at
+                    """
                     for row in existing_rows:
                         cursor.execute(sql, (str(row[0]).replace("-", ""), *row[1:]))
                     conn.commit()

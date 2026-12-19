@@ -25,7 +25,7 @@ function Projects() {
                 <Stack style={{ justifyContent: "center" }}>
                     <Container>
                         <Post
-                            onClick={() => window.open('/blog/view/#' + "", '_self')}
+                            onClick={() => window.open('/blog/view/#' + "c2e5c04b-dd11-46df-947a-00ba32ccaecd", '_self')}
                             title="Industrial Automation & Distributed Control Systems - Industrialist (Roblox) Simulation"
                             date={new Date().toISOString()}
                         />
