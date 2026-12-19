@@ -28,7 +28,7 @@ const About = () => {
                             <br /><br />
                             I'm currently focused on expanding my engineering knowledge, developing independent technical projects, and preparing for the next chapter of my career. This website serves as a collection of my work, technical explorations, and continued growth as an engineer.
                             <br /><br />
-                            If you'd like to connect, feel free to reach out on LinkedIn <a href="https://www.linkedin.com/in/zac-h-345549188/" target="_blank" rel="noopener noreferrer">here</a> or you can contact me through the form below.
+                            If you'd like to connect, feel free to reach out on LinkedIn <a href="https://www.linkedin.com/in/zac-h-345549188/" target="_blank" rel="noopener noreferrer">here</a>.
                         </p>
                     </Container>
                 </Stack>

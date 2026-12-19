@@ -72,7 +72,7 @@ Copy production blog posts into the local SQLite database.
 python manage.py dbsync --seed-dev
 ```
 
-Seeding inserts records rather than updating or deduplicating existing ones. To replace all local blog posts with the production data, run these separately:
+Seeding inserts new records and updates records with matching UUIDs, but it does not delete local-only posts. To replace all local blog posts with the production data, run these separately:
 
 ```bash
 python manage.py dbsync --clear-dev
