@@ -48,7 +48,7 @@ const About = () => {
                             Download
                         </Button>
                         <img src="https://images.zheidemann.dev/001/Resume%20-%20Software%20Engineer%20-%20redacted.png"
-                            alt="World overview" />
+                            alt="Preview of Zachary Heidemann's resume" />
 
                     </Container>
                 </Stack>
