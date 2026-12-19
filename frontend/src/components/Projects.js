@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Container, Stack, Row, Col } from "react-bootstrap";
 import Pages, { Post} from "./Pagination";
 
+const article002Id = "201bf3b0-3f5c-4742-8afc-e75f9d97c3d1";
 
 function Projects() {
     const [currentPage, setCurrentPage] = useState(1);
@@ -13,11 +14,8 @@ function Projects() {
         setTotalPages(1)
         setNextPage(null);
         setPrevPage(null);
+        setCurrentPage(1);
     }, []);
-
-    const handlePageChange = (page) => {
-        setCurrentPage(page);
-    };
 
     return (
         <Container fluid="xxl" className="fade-in">
@@ -33,7 +31,6 @@ function Projects() {
                         <Post
                             onClick={() => window.open('/blog/view/#c2e5c04b-dd11-46df-947a-00ba32ccaecd', '_self')}
                             title="Industrial Automation & Distributed Control Systems - Industrialist (Roblox) Simulation"
-                            date={new Date().toISOString()}
                         />
                     </Container>
                 </Stack>
@@ -43,7 +40,6 @@ function Projects() {
                         totalPages={totalPages}
                         nextPage={nextPage}
                         prevPage={prevPage}
-                        onPageChange={handlePageChange}
                     />
                 </div>
             </Row>

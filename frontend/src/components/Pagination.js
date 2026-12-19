@@ -26,7 +26,7 @@ export const Post = ({ title, date, onClick }) => {
                 <Stack gap={3} className="justify-content-evenly">
                     <div style={{ width: "100%" }}>
                         <h5 className="post-title">{title}</h5>
-                        <h5 className="post-date">{new Date(date).toLocaleDateString()}</h5>
+                        {date && <h5 className="post-date">{new Date(date).toLocaleDateString()}</h5>}
                     </div>
                 </Stack>
                 <hr />
