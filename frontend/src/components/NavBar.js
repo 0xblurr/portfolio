@@ -19,6 +19,7 @@ function NavBar() {
                     borderWidth: "1px",
                     position: "sticky",
                     bottom: "0",
+                    zIndex: 1,
                 }}>
                 <Container>
                     <Navbar.Brand id="nav-brand" className="me-3" href="/">/zheidemann.dev</Navbar.Brand>

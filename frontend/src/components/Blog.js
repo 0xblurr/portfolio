@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Container, Row, Stack, Col } from "react-bootstrap";
 import Pages, { Post } from "./Pagination";
+import ParticleBackground from "./particlesjs";
 
 import ReactGA from 'react-ga';
 
@@ -39,7 +40,7 @@ const Blog = () => {
 
     return (
         <>
-            <Container fluid="xxl" className="fade-in">
+            <Container fluid="xxl" className="fade-in" style={{ position: "relative", zIndex: 1 }}>
                 <Container style={{ height: "10vh" }} />
                 <Row>
                     <Col>
@@ -70,6 +71,7 @@ const Blog = () => {
                 </Row>
                 <Container style={{ height: "10vh" }} />
             </Container>
+            <ParticleBackground />
         </>
     )
 }
