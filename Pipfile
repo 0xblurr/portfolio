@@ -15,8 +15,8 @@ uvicorn = "*"
 django = "*"
 dotenv = "*"
 psycopg = {extras = ["binary"], version = "*"}
-mcp = {extras = ["cli"], version = "*"}
 ollama = "*"
+mcp = "*"
 
 [dev-packages]
 
