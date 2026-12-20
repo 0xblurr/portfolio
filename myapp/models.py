@@ -1,7 +1,6 @@
 from django.db import models
 import uuid
 
-# Create your models here.
 class BlogPage(models.Model):
     uuid = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4)
     title = models.CharField(max_length=100)

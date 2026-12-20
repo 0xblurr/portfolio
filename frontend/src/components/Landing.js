@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { Stack } from "react-bootstrap";
+import ParticleBackground from "./particlesjs";
 import LinkedInIcon from "./LinkedInIcon";
 import GitHubIcon from "./GitHubIcon";
 import ReactGA from 'react-ga';
@@ -12,7 +13,7 @@ const Landing = () => {
     
     return (
         <>
-            <Stack id="landing" className="text-center fade-in">
+            <Stack id="landing" className="text-center fade-in" style={{ position: "relative", zIndex: 1 }}>
                 <h1>/zheidemann.dev</h1>
                 <p><i>I make things work sometimes</i></p>
                 <div>
@@ -29,6 +30,7 @@ const Landing = () => {
                     </Stack>
                 </div>
             </Stack>
+            <ParticleBackground />
         </>
     );
 }

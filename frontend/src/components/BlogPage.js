@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import ReactGA from 'react-ga';
 import { Stack, Container } from "react-bootstrap";
 import { marked } from "marked";
+import ParticleBackground from "./particlesjs";
 import DOMPurify from "dompurify";
 
 const CalendarIcon = () => {
@@ -45,7 +46,7 @@ const BlogPage = () => {
     return (
         <>
             <Stack className="justify-content-center" id="blog-page">
-                <Container fluid="xxl" className="content-container">
+                <Container fluid="xxl" className="content-container" style={{ position: "relative", zIndex: 1 }}>
                     { !loading && <div className="fade-in blog-content">
                         <h1 className="p-1 pb-0 mt-5">{title}</h1>
                         <p
@@ -74,6 +75,7 @@ const BlogPage = () => {
                     </Stack>
                 </Container>}
             </Stack>
+            <ParticleBackground />
         </>
     )
 }

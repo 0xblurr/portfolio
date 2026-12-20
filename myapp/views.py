@@ -8,7 +8,7 @@ def index(request):
     return render(request, 'index.html')
 
 class BlogPageViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = BlogPage.objects.all()
+    queryset = BlogPage.objects.order_by("-created_at")
     serializer_class = BlogPageSerializer
 
 def error_404_view(request, exception):
