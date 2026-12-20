@@ -13,6 +13,7 @@ security = TransportSecuritySettings(
         "zheidemann.dev",
         "www.zheidemann.dev",
         "portfolio-xm03.onrender.com",
+        "portfolio-pr-9-uq8m.onrender.com",
         "localhost:*",
         "127.0.0.1:*",
     ],
