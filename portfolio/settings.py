@@ -34,7 +34,8 @@ ALLOWED_HOSTS = ['zheidemann.dev',
                  'www.zheidemann.dev', 
                  '127.0.0.1', 
                  'portfolio-xm03.onrender.com',
-                 'localhost'
+                 'localhost',
+                 'portfolio-pr-9-uq8m.onrender.com'
                  ]
 
 
