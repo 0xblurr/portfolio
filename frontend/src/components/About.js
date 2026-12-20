@@ -13,7 +13,7 @@ const About = () => {
         <Container>
             <Row md={12}>
                 <Col sm={12}>
-                    <Stack id="about" className="fade-in ps-3" style={{ position: "relative", zIndex: 1 }}>
+                    <Stack id="about" className="fade-in ps-3 mt-5" style={{ position: "relative", zIndex: 1 }}>
                         <Container fluid="xxl" className="content-container">
                             <h1>About</h1>
                             <p>
