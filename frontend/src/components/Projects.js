@@ -1,5 +1,5 @@
 import React from "react";
-import { Container, Stack, Row, Col, Badge } from "react-bootstrap";
+import { Container, Stack, Row, Col } from "react-bootstrap";
 import ParticleBackground from "./particlesjs";
 
 function ProjectCard({ image, alt, category, status, title, description, badges }) {
