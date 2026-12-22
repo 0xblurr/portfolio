@@ -64,6 +64,18 @@ Insert a new post into PostgreSQL using a Markdown file and a title. A UUID and 
 python manage.py dbsync --add-new --title "Article title" --file path/to/article.md
 ```
 
+Use repeatable `--field COLUMN=VALUE` options to populate additional model
+columns, for example:
+
+```bash
+python manage.py dbsync --add-new --title "Article title" --file path/to/article.md --field type=project --field project=portfolio --field "excerpt=Short description"
+```
+
+Values are passed as text; Django model validation does not run. UUID, title,
+content, and timestamps cannot be supplied through `--field`. The same option
+works with `--add-new --seed-dev`, which creates the post locally and then
+seeds from production.
+
 ### Seed development from production
 
 Copy production blog posts into the local SQLite database.

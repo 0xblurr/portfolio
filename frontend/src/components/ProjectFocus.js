@@ -32,7 +32,7 @@ const JournalEntry = ({ title, blurb, onClick, isLastEntry }) => {
 }
 
 function ProjectFocus() {
-    
+
     const [loading, setLoading] = React.useState(true);
     const [blogEntries, setBlogEntries] = React.useState([]);
     const [currentPage, setCurrentPage] = React.useState(1);
@@ -40,7 +40,7 @@ function ProjectFocus() {
     const [nextPage, setNextPage] = React.useState(null);
     const [prevPage, setPrevPage] = React.useState(null);
 
-    
+
 
     const fetchContent = React.useCallback(async (page = 1) => {
         try {
@@ -75,55 +75,56 @@ function ProjectFocus() {
         <>
             <Container className="fade-in project-section" style={{ position: "relative", zIndex: 1 }}>
                 <Container style={{ height: "5vh" }} />
-                    <div className="aux-border p-3">
-                        <p
-                            className="p-3 pb-0 text-break"
-                            style={{ fontWeight: "bold", fontSize: "1.8rem" }}
-                        >
-                            {decodeURI(window.location.search.replace("?title=", ""))}
-                        </p>
-                        <p
-                            style={{ fontWeight: "lighter", fontSize: "0.9rem", color: "#91B7D9" }}
-                            className="px-3"
-                        >
-                            Active development · December 2026 - Present
-                        </p>
-                        <div className="d-flex justify-content-center">
-                            <img src="https://images.zheidemann.dev/002/Industrialist%20Thumbnail.jpg" alt="Industrialist Thumbnail" className="img-fluid" />
-                        </div>
-                        <p className="mt-3" style={{ fontWeight: "bold", fontSize: "1.1rem" }}>Overview</p>
-                        <p>A simulated industrial world exploring modular infrastructure, distributed control systems, autonomous resource management, and electrical distribution.</p>
-                        <p className="mt-3" style={{ fontWeight: "bold", fontSize: "1.1rem" }}>Technical Areas</p>
-                        <Stack direction="horizontal" gap={2} className="my-3 flex-wrap">
-                            <button className="badge-secondary">Digital Logic</button>
-                            <button className="badge-secondary">Control Systems</button>
-                            <button className="badge-secondary">Industrial Automation</button>
-                            <button className="badge-secondary">Networking</button>
-                            <button className="badge-secondary">Systems Architecture</button>
-                        </Stack>
-                        <Container className="p-2" style={{ borderBottom: "1px solid rgba(255,255,255,.1)" }} />
-                        <Stack className="mt-5">
-                            <p className="" style={{ fontWeight: "bold", fontSize: "1.1rem" }}>Technical Journal</p>
-                            {!loading && blogEntries.map((entry, index) => (
-                                <JournalEntry
-                                    key={index}
-                                    title={entry.title}
-                                    blurb={entry.excerpt}
-                                    isLastEntry={index === blogEntries.length - 1}
-                                    onClick={() => window.location.href = "/blog/view/" + entry.uuid}
-                                />
-                            ))}
-                        </Stack>
-                        <div className="d-flex justify-content-center">
-                            <Pages
-                                currentPage={currentPage}
-                                totalPages={totalPages}
-                                nextPage={nextPage}
-                                prevPage={prevPage}
-                                onPageChange={handlePageChange}
-                            />
-                        </div>
+                <div className="aux-border p-3">
+                    <p
+                        className="p-3 pb-0 text-break"
+                        style={{ fontWeight: "bold", fontSize: "1.8rem" }}
+                    >
+                        {decodeURI(window.location.search.replace("?title=", ""))}
+                    </p>
+                    <p
+                        style={{ fontWeight: "lighter", fontSize: "0.9rem", color: "#91B7D9" }}
+                        className="px-3"
+                    >
+                        Active development · December 2026 - Present
+                    </p>
+                    <div className="d-flex justify-content-center">
+                        <img src="https://images.zheidemann.dev/002/Industrialist%20Thumbnail.jpg" alt="Industrialist Thumbnail" className="img-fluid" />
                     </div>
+                    <p className="mt-3" style={{ fontWeight: "bold", fontSize: "1.1rem" }}>Overview</p>
+                    <p>A simulated industrial world exploring modular infrastructure, distributed control systems, autonomous resource management, and electrical distribution.</p>
+                    <p className="mt-3" style={{ fontWeight: "bold", fontSize: "1.1rem" }}>Technical Areas</p>
+                    <Stack direction="horizontal" gap={2} className="my-3 flex-wrap">
+                        <button className="badge-secondary">Digital Logic</button>
+                        <button className="badge-secondary">Control Systems</button>
+                        <button className="badge-secondary">Industrial Automation</button>
+                        <button className="badge-secondary">Networking</button>
+                        <button className="badge-secondary">Systems Architecture</button>
+                    </Stack>
+                    <Container className="p-2" style={{ borderBottom: "1px solid rgba(255,255,255,.1)" }} />
+                    <Stack className="mt-5">
+                        <p className="" style={{ fontWeight: "bold", fontSize: "1.1rem" }}>Technical Journal</p>
+                        {!loading && blogEntries.map((entry, index) => (
+                            <JournalEntry
+                                key={index}
+                                title={entry.title}
+                                blurb={entry.excerpt}
+                                isLastEntry={index === blogEntries.length - 1}
+                                onClick={() => window.location.href = "/blog/view/" + entry.uuid}
+                            />
+                        ))}
+                        {loading && <div className="loader fade-in my-5" style={{ float: "right" }} />}
+                    </Stack>
+                    <div className="d-flex justify-content-center">
+                        <Pages
+                            currentPage={currentPage}
+                            totalPages={totalPages}
+                            nextPage={nextPage}
+                            prevPage={prevPage}
+                            onPageChange={handlePageChange}
+                        />
+                    </div>
+                </div>
                 <Container style={{ height: "10vh" }} />
             </Container>
             <ParticleBackground />
