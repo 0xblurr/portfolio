@@ -32,20 +32,15 @@ const router = createBrowserRouter([
     errorElement: <NotFound />
   },
   {
-    path: "/resume-chat",
-    element: <App view={"resumechat"} />,
-    errorElement: <NotFound />
-  },
-  {
-    path: "/project-sentinel",
-    element: <App view={"project-sentinel"} />,
-    errorElement: <NotFound />
-  },
-  {
     path: "/projects",
     element: <App view={"projects"} />,
     errorElement: <NotFound />
   },
+  {
+    path: "/projectfocus/",
+    element: <App view={"projectfocus"} />,
+    errorElement: <NotFound />
+  }
 ])
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

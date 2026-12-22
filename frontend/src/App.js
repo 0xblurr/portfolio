@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import About from './components/About';
 import BlogPage from './components/BlogPage';
 import Projects from './components/Projects';
+import ProjectFocus from './components/ProjectFocus';
 import ReactGA from 'react-ga';
 
 ReactGA.initialize('G-C0TECP20EK');
@@ -19,7 +20,7 @@ function App(props) {
       {props.view === "about" && <About />}
       {props.view === "blogpage" && <BlogPage />}
       {props.view === "projects" && <Projects />}
-      {/* {props.view === "resumechat" && <OllamaChat />} */}
+      {props.view === "projectfocus" && <ProjectFocus />} 
 
       {props.view !== "home" && <NavBar />}
       {props.view === "home" && <Footer />}

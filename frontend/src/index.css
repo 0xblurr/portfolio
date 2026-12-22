@@ -36,7 +36,6 @@ h6 {
 p {
   font-family: "IBM Plex Sans", sans-serif;
   font-style: normal;
-  font-weight: 400;
   color: var(--text-color);
 }
 
@@ -254,6 +253,51 @@ a,
 
 .navbar-light .navbar-toggler {
   border-color: white;
+}
+
+.aux-border {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+}
+
+.aux-border-btn {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  padding: 0.5rem 1rem;
+  background-color: rgba(0, 0, 0, 0);
+  color: white;
+  font-weight: bold;
+  transition: 0.3s ease-in-out;
+}
+.aux-border-btn:hover {
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.container.project-section,
+.col.project-section {
+  width: 100%;
+  max-width: 800px; /* Choose your preferred image/section width */
+}
+
+.row > .col.project-section {
+  flex: 0 1 800px;
+}
+
+.project-section img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.badge-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  padding: 0.2rem 0.5rem;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-weight: bold;
+  font-size: 0.7rem;
+  transition: 0.3s ease-in-out;
 }
 
 .loader {

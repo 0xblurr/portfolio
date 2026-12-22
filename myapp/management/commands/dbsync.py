@@ -2,8 +2,9 @@ import psycopg
 import dotenv
 import sqlite3
 import uuid
+from contextlib import closing
 from pathlib import Path
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 
 class Command(BaseCommand):
     help = "Sync blog posts from PostgreSQL to SQLite"
@@ -41,12 +42,27 @@ class Command(BaseCommand):
         parser.add_argument(
             "--uuid",
             type=str,
-            help="UUID of the blog post to delete"
+            help="UUID of the blog post to update or delete"
         )
         parser.add_argument(
             "--delete-record-dev",
             action="store_true",
             help="Flag to delete a specific blog post from the development database"
+        )
+        parser.add_argument(
+            "--update-record-dev",
+            action="store_true",
+            help="Update a column of a blog post in the development database"
+        )
+        parser.add_argument(
+            "--column",
+            type=str,
+            help="Column to update in the development database"
+        )
+        parser.add_argument(
+            "--value",
+            type=str,
+            help="New value for the selected column"
         )
         
     def handle(self, *args, **options):
@@ -54,7 +70,44 @@ class Command(BaseCommand):
         file_provided = options.get("file")
         title_provided = options.get("title")
         
-        if options.get("clear_dev"):
+        if options.get("update_record_dev"):
+            if any(options.get(flag) for flag in (
+                "clear_dev", "add_new", "seed_dev",
+                "delete_record_dev", "delete_record_prod"
+            )):
+                raise CommandError("--update-record-dev cannot be combined with another operation.")
+            if not options.get("uuid") or not options.get("column") or options.get("value") is None:
+                raise CommandError("--update-record-dev requires --uuid, --column and --value.")
+            try:
+                record_uuid = uuid.UUID(options["uuid"]).hex
+            except ValueError as e:
+                raise CommandError("Invalid record UUID.") from e
+
+            column = options["column"]
+            value = options["value"]
+            if column == "uuid":
+                try:
+                    value = uuid.UUID(value).hex
+                except ValueError as e:
+                    raise CommandError("Invalid new UUID.") from e
+            try:
+                with closing(sqlite3.connect("file:db.sqlite3?mode=rw", uri=True)) as conn:
+                    with conn:
+                        columns = {row[1] for row in conn.execute("PRAGMA table_info(myapp_blogpage)")}
+                        if column not in columns:
+                            raise CommandError(f"Unknown blog post column: {column}")
+                        quoted_column = '"' + column.replace('"', '""') + '"'
+                        cursor = conn.execute(
+                            f"UPDATE myapp_blogpage SET {quoted_column} = ? WHERE uuid = ?",
+                            (value, record_uuid)
+                        )
+                        if cursor.rowcount == 0:
+                            raise CommandError(f"No development blog post found with UUID {options['uuid']}.")
+            except sqlite3.Error as e:
+                raise CommandError(f"Error updating development blog post: {e}") from e
+            self.stdout.write(self.style.SUCCESS("Updated development blog post."))
+
+        elif options.get("clear_dev"):
             try:
                 with sqlite3.connect("db.sqlite3") as conn:
                     cursor = conn.cursor()

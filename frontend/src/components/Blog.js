@@ -40,37 +40,46 @@ const Blog = () => {
 
     return (
         <>
-            <Container fluid="xxl" className="fade-in" style={{ position: "relative", zIndex: 1 }}>
+            <Container
+                fluid="xxl"
+                className="fade-in"
+                style={{ position: "relative", zIndex: 1 }}
+            >
                 <Container style={{ height: "10vh" }} />
-                <Row>
-                    <Col>
-                        <h1 className="p-3 pb-5">Blog</h1>
-                    </Col>
-                </Row>
-                <Row>
-                    <Stack style={{ justifyContent: "center"}}>
-                        { !loading && posts.map(post => (
-                            <Post
-                                onClick={() => window.open('/blog/view/' + post.uuid, '_self')}
-                                title={post.title}
-                                date={post.created_at}
-                                on
+                <Container className="aux-border" >
+                    <Row>
+                        <Col>
+                            <Stack direction="horizontal" className="mb-2 justify-content-between" style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.1)" }}>
+                                <h1 className="p-3 pb-5">Blog</h1>
+                                <h5 className="p-3 pb-5" style={{ fontWeight: "bold", fontSize: "1rem", color: "rgba(255, 255, 255, 0.8)" }}>Type</h5>
+                            </Stack>
+                        </Col>
+                    </Row>
+                    <Row>
+                        <Stack style={{ justifyContent: "center" }}>
+                            {!loading && posts.map(post => (
+                                <Post
+                                    onClick={() => window.open('/blog/view/' + post.uuid, '_self')}
+                                    title={post.title}
+                                    date={post.created_at}
+                                    type={post.type}
+                                />
+                            ))}
+                            {loading && <div className="loader fade-in my-5" style={{ float: "right" }} />}
+                        </Stack>
+                        <div className="d-flex justify-content-center">
+                            <Pages
+                                currentPage={currentPage}
+                                totalPages={totalPages}
+                                nextPage={nextPage}
+                                prevPage={prevPage}
+                                onPageChange={handlePageChange}
                             />
-                        )) }
-                        { loading && <div className="loader fade-in my-5" style={{float: "right"}} /> }
-                    </Stack>
-                    <div className="d-flex justify-content-center">
-                        <Pages
-                            currentPage={currentPage}
-                            totalPages={totalPages}
-                            nextPage={nextPage}
-                            prevPage={prevPage}
-                            onPageChange={handlePageChange}
-                        />
-                    </div>
-                </Row>
+                        </div>
+                    </Row>
+                </Container>
                 <Container style={{ height: "10vh" }} />
-            </Container>
+            </Container >
             <ParticleBackground />
         </>
     )

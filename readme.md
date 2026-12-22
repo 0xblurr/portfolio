@@ -81,6 +81,18 @@ python manage.py dbsync --seed-dev
 
 > `--clear-dev` permanently deletes all blog posts from the local development database.
 
+### Update a development blog post
+
+Update one column of a local SQLite record by UUID:
+
+```bash
+python manage.py dbsync --update-record-dev --uuid "<post-uuid>" --column title --value "Updated title"
+```
+
+The column must exist in `myapp_blogpage`. Values are written directly to SQLite
+as text; Django model validation and automatic timestamp updates do not run.
+Updating `uuid` requires a valid UUID. This operation does not affect production.
+
 ### Delete a blog post
 
 Delete a specific record by UUID from the selected database.
