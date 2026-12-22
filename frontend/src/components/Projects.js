@@ -33,7 +33,7 @@ function Projects() {
     return (
         <>
             <Container fluid="xxl" className="fade-in" style={{ position: "relative", zIndex: 1 }}>
-                <Container style={{ height: "10vh" }} />
+                <Container style={{ height: "5vh" }} />
                 <Row>
                     <Col>
                         <h1 className="p-3" style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.1)" }}>Projects</h1>

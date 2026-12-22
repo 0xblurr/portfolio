@@ -32,9 +32,7 @@ const JournalEntry = ({ title, blurb, onClick, isLastEntry }) => {
 }
 
 function ProjectFocus() {
-    const handlePageChange = (page) => {
-        fetchContent(page);
-    };
+    
     const [loading, setLoading] = React.useState(true);
     const [blogEntries, setBlogEntries] = React.useState([]);
     const [currentPage, setCurrentPage] = React.useState(1);
@@ -42,11 +40,9 @@ function ProjectFocus() {
     const [nextPage, setNextPage] = React.useState(null);
     const [prevPage, setPrevPage] = React.useState(null);
 
-    React.useEffect(() => {
-        fetchContent(currentPage);
-    }, []);
+    
 
-    const fetchContent = async (page = 1) => {
+    const fetchContent = React.useCallback(async (page = 1) => {
         try {
             setLoading(true);
             const response = await fetch(`/blog/api/posts/?type=Project&project=Industrialist&page=${page}`);
@@ -65,12 +61,20 @@ function ProjectFocus() {
         } finally {
             setLoading(false);
         }
+    }, []);
+
+    React.useEffect(() => {
+        fetchContent(currentPage);
+    }, [fetchContent, currentPage]);
+
+    const handlePageChange = (page) => {
+        fetchContent(page);
     };
 
     return (
         <>
             <Container className="fade-in project-section" style={{ position: "relative", zIndex: 1 }}>
-                <Container style={{ height: "10vh" }} />
+                <Container style={{ height: "5vh" }} />
                     <div className="aux-border p-3">
                         <p
                             className="p-3 pb-0 text-break"
