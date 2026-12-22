@@ -18,7 +18,7 @@ function ProjectCard({ image, alt, category, status, title, description, badges 
                     ))}
                 </Stack>
                 <div className="d-flex justify-content-left">
-                    {!(status == "PLANNED") && (
+                    {!(status === "PLANNED") && (
                         <button className="aux-border-btn mt-3" onClick={() => window.location.href = "/projectfocus?title=" + title}>
                             Explore Project
                         </button>
