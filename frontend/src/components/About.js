@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Container, Stack, Button, Row, Col } from "react-bootstrap";
 import ParticleBackground from "./particlesjs";
 import ReactGA from 'react-ga';
@@ -11,10 +11,10 @@ const About = () => {
 
     return (
         <Container>
-            <Row md={12}>
+            <Row md={12} className="mb-5">
                 <Col sm={12}>
-                    <Stack id="about" className="fade-in ps-3 mt-5" style={{ position: "relative", zIndex: 1 }}>
-                        <Container fluid="xxl" className="content-container">
+                    <Stack id="about" className="fade-in mt-5" style={{ position: "relative", zIndex: 1 }}>
+                        <Container fluid="xxl" className="content-container aux-border p-5">
                             <h1>About</h1>
                             <p>
                                 Hey, I'm Zac!
@@ -33,7 +33,7 @@ const About = () => {
                             </p>
                         </Container>
                     </Stack>
-                    <Stack id="resume" className="fade-in blog-content ps-3 mt-4 overflow-hidden" style={{ position: "relative", zIndex: 1 }}>
+                    <Stack id="resume" className="fade-in blog-content mt-4 overflow-hidden" style={{ position: "relative", zIndex: 1, alignItems: "center" }}>
                         <Container fluid="xxl" className="fade-in content-container text-center">
                             <h2 className="mb-1 mt-1">Resume</h2>
                             <Button
@@ -45,7 +45,9 @@ const About = () => {
                                 Download
                             </Button>
                             <img src="https://images.zheidemann.dev/001/Resume%20-%20Software%20Engineer%20-%20redacted.png"
-                                alt="Preview of Zachary Heidemann's resume" />
+                                alt="Preview of Zachary Heidemann's resume"
+                                className="img-fluid d-block mx-auto"
+                                style={{ marginLeft: "auto", marginRight: "auto", maxWidth: "100%", width: "auto" }} />
 
                         </Container>
                     </Stack>

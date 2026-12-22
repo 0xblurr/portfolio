@@ -19,15 +19,18 @@ const Pages = ({ currentPage, totalPages, nextPage, prevPage, onPageChange }) =>
 
 export default Pages;
 
-export const Post = ({ title, date, onClick }) => {
+export const Post = ({ title, date, onClick, type }) => {
     return (
         <>
             <Container fluid="xxl" className="my-2 post-preview" style={{ cursor: "pointer" }} onClick={onClick}>
+                <Stack direction="horizontal" className="justify-content-between">
                 <Stack gap={3} className="justify-content-evenly">
                     <div style={{ width: "100%" }}>
                         <h5 className="post-title">{title}</h5>
                         {date && <h5 className="post-date">{new Date(date).toLocaleDateString()}</h5>}
                     </div>
+                </Stack>
+                {type && <div className="aux-border-btn">{type}</div>}
                 </Stack>
                 <hr />
             </Container>

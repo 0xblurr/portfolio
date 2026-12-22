@@ -13,7 +13,7 @@ const Landing = () => {
     
     return (
         <>
-            <Stack id="landing" className="text-center fade-in" style={{ position: "relative", zIndex: 1 }}>
+            <Stack id="landing" className="text-center fade-in aux-border m-5 p-5" style={{ position: "relative", zIndex: 1 }}>
                 <h1>/zheidemann.dev</h1>
                 <p><i>I make things work sometimes</i></p>
                 <div>
